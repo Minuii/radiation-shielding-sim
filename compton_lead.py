@@ -1,13 +1,13 @@
 # add lead, with photoelectric absorption, to the Compton simulation
 #
-# Before, any hit removed the photon. Now when a photon hits an electron it
-# bounces off at a new angle with less energy, and it can still get through
-# the shield. So more photons get through than Beer-Lambert says.
+# Before, a hit always scattered the photon. Lead also absorbs photons completely
+# (photoelectric effect), especially at low energy. So at each hit we now pick
+# at random between absorption and scattering, weighted by how likely each one is.
 #
 # We follow each photon one at a time:
 #   1. pick a random distance to the next hit
 #   2. move the photon
-#   3. if it left the shield, record it; otherwise scatter it and repeat
+#   3. if it left the shield, record it; otherwise absorb it or scatter it and repeat
 
 import math
 import random
