@@ -34,7 +34,8 @@ N = 20000                  # photons per thickness (each photon is tracked step 
 thickness_lists = [[1, 5, 10, 20, 30]] * 3 + [[1, 2, 5, 10]]  # cm (lead stops far more per cm)
 
 # Photoelectric absorption in lead (NIST XCOM), cm^2/g. The jump at 0.088 MeV is the K-edge.
-# Left out for the three light shields, where it is tiny at these energies.
+# Left out for the three light shields: it is tiny at 1 MeV, but it does matter for
+# aluminium and regolith near 50-100 keV, so their totals may be slightly too high.
 PE_ENERGY = [0.05, 0.06, 0.08, 0.088, 0.0881, 0.1, 0.15, 0.2, 0.3, 0.4, 0.5, 0.6, 0.8, 1.0]  # MeV
 PE_LEAD = [7.292, 4.432, 2.012, 1.547, 7.321, 5.237, 1.815, 0.8464, 0.293, 0.1417, 0.08257, 0.05406, 0.02871, 0.0181]
 LOG_E = np.log(PE_ENERGY)
